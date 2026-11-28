@@ -1,6 +1,8 @@
 package com.gv.rooms.service;
 
 import com.gv.rooms.entity.GvRoom;
+import com.gv.rooms.exception.OverbookingException;
+import com.gv.rooms.exception.RoomNotFoundException;
 import com.gv.rooms.repository.GvRoomRepository;
 import jakarta.transaction.Transactional;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -15,7 +17,7 @@ public class GvRoomService {
 
     public GvRoom getById(Long id) {
         return repo.findById(id)
-                .orElseThrow(() -> new RuntimeException("Room not found: " + id));
+                .orElseThrow(() -> new RoomNotFoundException(id));
     }
 
     public GvRoom create(GvRoom room) { return repo.save(room); }
@@ -35,7 +37,7 @@ public class GvRoomService {
     public GvRoom updateAvailability(Long id, int delta) {
         GvRoom r = getById(id);
         if (r.getAvailability() + delta < 0)
-            throw new RuntimeException("Overbooking prevented");
+            throw new OverbookingException();
         r.setAvailability(r.getAvailability() + delta);
         return repo.save(r);
     }
