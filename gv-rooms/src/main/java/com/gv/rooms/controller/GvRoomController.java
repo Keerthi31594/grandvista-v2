@@ -50,4 +50,10 @@ public class GvRoomController {
     public GvApiResponse<GvRoom> updateAvail(@PathVariable Long id, @RequestParam int delta) {
         return new GvApiResponse<>(200, "Availability updated", service.updateAvailability(id, delta));
     }
+
+    // NEW FEATURE: Search by hotel name and max price
+    @GetMapping("/search")
+    public GvApiResponse<List<GvRoom>> search(@RequestParam String hotel, @RequestParam Double maxPrice) {
+        return new GvApiResponse<>(200, "Search results", service.search(hotel, maxPrice));
+    }
 }

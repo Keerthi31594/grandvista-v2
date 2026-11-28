@@ -45,4 +45,9 @@ public class GvRoomService {
         r.setPrice(price);
         return repo.save(r);
     }
+
+    // NEW FEATURE: Search by hotel name and max price
+    public List<GvRoom> search(String hotel, Double maxPrice) {
+        return repo.searchByHotelAndPrice(hotel, maxPrice);
+    }
 }

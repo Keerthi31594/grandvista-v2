@@ -1,0 +1,74 @@
+version: '3.8'
+
+services:
+  eureka-server:
+    build: ./gv-registry
+    container_name: gv-registry
+    ports:
+      - "9101:9101"
+    networks:
+      - grandvista
+
+  api-gateway:
+    build: ./gv-gateway
+    container_name: gv-gateway
+    ports:
+      - "9100:9100"
+    environment:
+      - EUREKA_CLIENT_SERVICEURL_DEFAULTZONE=http://eureka-server:9101/eureka/
+    depends_on:
+      - eureka-server
+    networks:
+      - grandvista
+
+  auth-service:
+    build: ./gv-auth
+    container_name: gv-auth
+    ports:
+      - "9102:9102"
+    environment:
+      - EUREKA_CLIENT_SERVICEURL_DEFAULTZONE=http://eureka-server:9101/eureka/
+    depends_on:
+      - eureka-server
+    networks:
+      - grandvista
+
+  room-service:
+    build: ./gv-rooms
+    container_name: gv-rooms
+    ports:
+      - "9103:9103"
+    environment:
+      - EUREKA_CLIENT_SERVICEURL_DEFAULTZONE=http://eureka-server:9101/eureka/
+    depends_on:
+      - eureka-server
+    networks:
+      - grandvista
+
+  payment-service:
+    build: ./gv-payments
+    container_name: gv-payments
+    ports:
+      - "9104:9104"
+    environment:
+      - EUREKA_CLIENT_SERVICEURL_DEFAULTZONE=http://eureka-server:9101/eureka/
+    depends_on:
+      - eureka-server
+    networks:
+      - grandvista
+
+  booking-service:
+    build: ./gv-bookings
+    container_name: gv-bookings
+    ports:
+      - "9105:9105"
+    environment:
+      - EUREKA_CLIENT_SERVICEURL_DEFAULTZONE=http://eureka-server:9101/eureka/
+    depends_on:
+      - eureka-server
+    networks:
+      - grandvista
+
+networks:
+  grandvista:
+    driver: bridge
